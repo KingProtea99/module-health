@@ -4,6 +4,7 @@
 #include "health/view/HealthView.h"
 
 #include "mealkit/core/Hash.h"
+#include "mealkit/core/SystemRegistry.h"
 
 #include <cstdio>
 
@@ -115,6 +116,36 @@ int main() {
     CHECK(ratio(v) == 1.0f && !low(v));
     damage(v, 80000, 0, 0, 0);
     CHECK(low(v) && points(v.current) == 20 && points(1) == 1 && points(0) == 0);
+
+    // Registered system: attach from tuning, act, events, respawn through step
+    {
+        namespace sys = mealkit::systems;
+        const sys::Info* info = sys::find("health");
+        CHECK(info && info->state && info->tuning && info->events.size() == 4 && info->actions.size() == 5);
+        health::Tuning tuning;
+        std::vector<sys::Event> events;
+        sys::Context c;
+        c.tick = 100;
+        c.tuning = &tuning;
+        c.events = &events;
+        Health one;
+        info->init(c, &one, 0);
+        CHECK(one.max == 100000 && one.current == 100000);
+        CHECK(info->act(c, &one, 0, 0, 30.0f) && one.current == 70000);   // damage
+        CHECK(info->act(c, &one, 0, 0, 500.0f) && one.dead);              // damage that kills
+        CHECK(events.size() == 3 && events[0].event == 0 && events[2].event == 1);
+        const mealkit::u8 live[1] = {1};
+        events.clear();
+        info->step(c, &one, live, 1);
+        CHECK(one.dead && events.empty()); // no respawn asked for
+        CHECK(info->act(c, &one, 0, 4, 0.0f)); // respawn after the tuned wait
+        c.tick += tuning.respawnDelay.value - 1;
+        info->step(c, &one, live, 1);
+        CHECK(one.dead);
+        ++c.tick;
+        info->step(c, &one, live, 1);
+        CHECK(!one.dead && one.current == one.max && events.size() == 1 && events[0].event == 3);
+    }
 
     std::printf(g_failed ? "health tests: %d failed\n" : "health tests: all passed\n", g_failed);
     return g_failed ? 1 : 0;
