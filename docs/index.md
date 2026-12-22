@@ -2,10 +2,16 @@
 
 Hit points, damage, healing, invulnerability and death with a respawn wait. Part of the combat set (`tags`, `stats`, `effects`, `health`). Values are fixed-point integers (1000 = 1.0), the same scale as `stats`, so max health can come from a stat.
 
-- Version 0.3.0, engine 0.9, no required modules
+- Version 0.4.0, engine 0.9, no required modules
 - State: `health::Health`
 - Simulation: `sim/Health.h` (state, damage), `sim/Hit.h` (hit queries), screen: `view/HealthView.h`
 - UI: `modules/health/ui/health_bar.ui` (bind `healthRatio`, `health::ratio`), `modules/health/ui/damage_number.ui` (bind `damageText`)
+
+## In the editor
+
+[Modules] > health > **Demo**, once the project's game code is built. Attack five targets with a sphere, a capsule or a ray. The shape and the targets it would touch are drawn; death, the wait and the protection after it follow. The window ends with the code a game needs for it.
+
+![The health demo](images/demo.png)
 
 ## Designer surface
 
@@ -77,4 +83,5 @@ Walls are not considered: for line-of-sight use `PhysicsWorld::castRay` first an
 
 ## Version history
 
+- 0.4.0: demo in the editor (`editor/`)
 - 0.3.0: registered system `health` and `health::Tuning` (needs an engine with `mealkit/core/SystemRegistry.h`)
