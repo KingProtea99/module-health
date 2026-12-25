@@ -22,6 +22,8 @@ i32 fixedPoint(f32 points) {
     return v < 2.0e9f ? static_cast<i32>(v) : 2000000000; // const-ok: i32 limit
 }
 
+f32 output(const Health& h, u32) { return fraction(h); } // healthRatio: 0 = dead, 1 = full
+
 void attach(Context& c, Health& h, u32) { init(h, fixedPoint(c.tuningAs<Tuning>().maxHealth)); }
 
 // maxHealth in points (current keeps its share), damageTaken as a multiplier
@@ -91,6 +93,8 @@ MEALKIT_SYSTEM(health, "health") {
     system.onAct<Health, &act>();
     system.inputs = {"maxHealth", "damageTaken"};
     system.onInput<Health, &input>();
+    system.outputs = {"healthRatio"};
+    system.onOutput<Health, &output>();
 }
 
 } // namespace health

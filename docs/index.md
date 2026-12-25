@@ -2,7 +2,7 @@
 
 Hit points, damage, healing, invulnerability and death with a respawn wait. Part of the combat set (`tags`, `stats`, `effects`, `health`). Values are fixed-point integers (1000 = 1.0), the same scale as `stats`, so max health can come from a stat.
 
-- Version 0.4.0, engine 0.9, no required modules
+- Version 0.5.0, engine 0.9, no required modules
 - State: `health::Health`
 - Simulation: `sim/Health.h` (state, damage), `sim/Hit.h` (hit queries), screen: `view/HealthView.h`
 - UI: `modules/health/ui/health_bar.ui` (bind `healthRatio`, `health::ratio`), `modules/health/ui/damage_number.ui` (bind `damageText`)
@@ -26,6 +26,7 @@ System `health`. Registered for module composition (engine docs/MODULES.md "Regi
 | Events | `damaged`, `died`, `healed`, `revived` |
 | Actions | `damage`, `heal` (amount: points), `kill`, `revive`, `respawn` (amount: seconds, 0 = tuned) |
 | Inputs | `maxHealth` (current keeps its share), `damageTaken` (multiplier) |
+| Outputs | `healthRatio` (0: dead, 1: full); game rules and the view read it with `parts.value(kind, slot, "healthRatio", 1.0f)` |
 | UI bindings | `healthRatio`, `damageText` |
 | Rule conditions and effects | none yet |
 
@@ -83,5 +84,6 @@ Walls are not considered: for line-of-sight use `PhysicsWorld::castRay` first an
 
 ## Version history
 
+- 0.5.0: output `healthRatio` of the registered system
 - 0.4.0: demo in the editor (`editor/`)
 - 0.3.0: registered system `health` and `health::Tuning` (needs an engine with `mealkit/core/SystemRegistry.h`)

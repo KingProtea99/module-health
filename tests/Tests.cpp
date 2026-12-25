@@ -132,7 +132,9 @@ int main() {
         info->init(c, &one, 0);
         CHECK(one.max == 100000 && one.current == 100000);
         CHECK(info->act(c, &one, 0, 0, 30.0f) && one.current == 70000);   // damage
+        CHECK(info->outputs.size() == 1 && info->output && info->output(&one, 0) == 0.7f); // healthRatio
         CHECK(info->act(c, &one, 0, 0, 500.0f) && one.dead);              // damage that kills
+        CHECK(info->output(&one, 0) == 0.0f);
         CHECK(events.size() == 3 && events[0].event == 0 && events[2].event == 1);
         const mealkit::u8 live[1] = {1};
         events.clear();
