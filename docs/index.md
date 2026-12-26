@@ -1,7 +1,6 @@
 # Health
 
-Hit points, damage, healing, invulnerability and death with a respawn wait. Part of the combat set (`tags`, `stats`, `effects`, `health`). Values are fixed-point integers (1000 = 1.0), the same scale as `stats`, so max health can come from a stat.
-
+Hit points, damage, healing, invulnerability and death with a respawn wait. Part of the combat set (`tags`, `stats`, `effects`, `health`).
 - Version 0.5.0, engine 0.9, no required modules
 - State: `health::Health`
 - Simulation: `sim/Health.h` (state, damage), `sim/Hit.h` (hit queries), screen: `view/HealthView.h`
@@ -66,6 +65,7 @@ Walls are not considered: for line-of-sight use `PhysicsWorld::castRay` first an
 
 ## Rules
 
+- Values are fixed-point integers (1000 = 1.0), the same scale as `stats`, so max health can come from a stat.
 - Damage is ignored while dead, invulnerable, or `amount <= 0`. `Killed` is returned once, on the hit that brings health to 0.
 - Healing never revives and never passes max. `setMax(h, max, keepFraction)` follows a changed max stat.
 - Everything counts in ticks, so it behaves the same at any frame rate.
