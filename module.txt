@@ -4,7 +4,9 @@ name health
 version 0.5.0
 engine 0.9
 title Health
-summary Hit points, damage, healing, invulnerability, death and respawn wait, hit queries, health bar .ui
+summary Hit points, damage, healing, death and respawn
+category combat
+features Damage and healing | Protection after a hit or respawn | Sphere, capsule and ray hits | Health bar and damage numbers
 tags gameplay combat health
 icon health
 requires
